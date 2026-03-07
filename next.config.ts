@@ -5,4 +5,4 @@ const nextConfig: NextConfig = {
   /* config options here */
 };
 
-export default withDocs(nextConfig);
+export default withDocs(nextConfig as any);
