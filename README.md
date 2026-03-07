@@ -53,16 +53,30 @@ npx drizzle-kit push
 
 ---
 
+## 🚀 Deployment
+
+This project is optimized for deployment on the [Vercel Platform](https://vercel.com/new).
+
+### Manual Deployment Steps
+
+1.  **Push to GitHub**: Ensure your latest changes are pushed.
+2.  **Connect to Vercel**: Import your repository.
+3.  **Environment Variables**: Add `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, and `GOOGLE_CLIENT_SECRET`.
+4.  **Google Console**: Update your "Authorized redirect URIs" to include your Vercel URL: `https://your-app.vercel.app/api/auth/callback/google`.
+
+---
+
 ## 📄 Learn More
 
-To learn more about the core technologies used in this project:
+To learn more about the core technologies:
 
+- [Documentation Root](/docs)
+- [Installation Guide](/docs/installation)
 - [Better Auth Documentation](https://www.better-auth.com/docs)
 - [Drizzle ORM Documentation](https://orm.drizzle.team/docs/overview)
-- [Next.js Documentation](https://nextjs.org/docs)
 
 ---
 
 ## 🚀 Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new). Make sure to add your environment variables to your Vercel project settings.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fj-ordanos%2Fbetter-auth-starter&env=DATABASE_URL,BETTER_AUTH_SECRET,BETTER_AUTH_URL,NEXT_PUBLIC_BETTER_AUTH_URL,GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET)

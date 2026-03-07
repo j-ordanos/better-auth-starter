@@ -63,6 +63,28 @@ pnpm dev
 Visit [http://localhost:3000](http://localhost:3000) to see your app in action.
 
 ---
+## 🚀 Deploying to Vercel
+
+The easiest way to deploy this project is via the [Vercel Platform](https://vercel.com/new).
+
+### 1. Connect Repository
+After pushing your code to GitHub, connect your repository to Vercel.
+
+### 2. Configure Environment Variables
+In the Vercel dashboard, add the following environment variables:
+
+- `DATABASE_URL`: Your Neon connection string.
+- `BETTER_AUTH_SECRET`: A secure random string.
+- `BETTER_AUTH_URL`: Your Vercel deployment URL (e.g., `https://your-app.vercel.app`).
+- `NEXT_PUBLIC_BETTER_AUTH_URL`: Same as `BETTER_AUTH_URL`.
+- `GOOGLE_CLIENT_ID`: Your Google OAuth client ID.
+- `GOOGLE_CLIENT_SECRET`: Your Google OAuth client secret.
+
+### 3. Update Google Redirect URIs
+In the [Google Cloud Console](https://console.cloud.google.com/), add your production redirect URI:
+`https://your-app.vercel.app/api/auth/callback/google`
+
+---
 
 ## Technical Details
 
