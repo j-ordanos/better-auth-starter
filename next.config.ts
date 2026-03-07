@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { withDocs } from "@farming-labs/next/config";
 
 const nextConfig: NextConfig = {
   /* config options here */
 };
 
-export default nextConfig;
+export default withDocs(nextConfig);

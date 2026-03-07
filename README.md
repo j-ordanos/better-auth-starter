@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Better Auth Starter
 
-## Getting Started
+A modern, production-ready boilerplate for building web applications with **Next.js 15**, **Better Auth**, and **Drizzle ORM**.
+
+## 🚀 Overview
+
+This starter kit is designed to provide a solid foundation for your next project, focusing on developer experience, type safety, and seamless authentication.
+
+### Key Technologies
+
+- **Framework:** Next.js 15 (App Router)
+- **Authentication:** Better Auth v1
+- **ORM:** Drizzle ORM
+- **Database:** Neon PostgreSQL
+- **Styling:** Tailwind CSS 4 & Shadcn UI
+
+---
+
+## 📖 Documentation
+
+Everything you need to know to get started, from installation to advanced authentication patterns, is available in our built-in documentation.
+
+👉 **View full documentation at [/docs](http://localhost:3000/docs)**
+
+- **[Installation](/docs/installation)** - Set up your environment and database.
+- **[Quickstart](/docs/quickstart)** - Learn how to use authentication in your components.
+
+---
+
+## 🛠️ Getting Started
 
 First, run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Configure Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env` file and add:
+- `DATABASE_URL` (Neon PostgreSQL)
+- `BETTER_AUTH_SECRET` (Secure random string)
+- `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` (For Google Sign-In)
 
-## Learn More
+### 2. Push Database Schema
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx drizzle-kit push
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 Learn More
 
-## Deploy on Vercel
+To learn more about the core technologies used in this project:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [Better Auth Documentation](https://www.better-auth.com/docs)
+- [Drizzle ORM Documentation](https://orm.drizzle.team/docs/overview)
+- [Next.js Documentation](https://nextjs.org/docs)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🚀 Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new). Make sure to add your environment variables to your Vercel project settings.

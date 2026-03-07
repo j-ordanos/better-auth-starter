@@ -1,0 +1,95 @@
+---
+title: "Quickstart"
+description: "Start using authentication in your application."
+---
+
+# Quickstart
+
+This guide shows you how to integrate **Better Auth** into your React components and protect your routes.
+
+## Using the Auth Client
+
+This project provides a pre-configured `authClient` in `lib/auth-client.ts`. You can use it to handle `signIn`, `signUp`, and `signOut` on the client side.
+
+### 1. Simple Sign In
+
+Here is an example of a simple login button component:
+
+```tsx
+"use client"
+import { authClient } from "@/lib/auth-client"
+
+export default function LoginButton() {
+    const handleLogin = async () => {
+        await authClient.signIn.social({
+            provider: "google",
+            callbackURL: "/dashboard"
+        })
+    }
+
+    return (
+        <button onClick={handleLogin}>
+            Sign in with Google
+        </button>
+    )
+}
+```
+
+### 2. Accessing the Session
+
+Use the `useSession` hook to get the current user session:
+
+```tsx
+"use client"
+import { authClient } from "@/lib/auth-client"
+
+export default function UserProfile() {
+    const { data: session, isPending } = authClient.useSession()
+
+    if (isPending) return <div>Loading...</div>
+    if (!session) return <div>Not logged in</div>
+
+    return (
+        <div>
+            <h1>Welcome, {session.user.name}</h1>
+            <p>Email: {session.user.email}</p>
+        </div>
+    )
+}
+```
+
+---
+
+## Server-Side Auth
+
+To access the session in **Server Components**, use the `auth` object:
+
+```tsx
+import { auth } from "@/lib/auth"
+import { headers } from "next/headers"
+
+export default async function Dashboard() {
+    const session = await auth.api.getSession({
+        headers: await headers()
+    })
+
+    if (!session) {
+        // Rediect or show unauthorized
+        return <div>Access Denied</div>
+    }
+
+    return (
+        <div>
+            <h1>Dashboard</h1>
+            <p>Private data for {session.user.email}</p>
+        </div>
+    )
+}
+```
+
+---
+
+## Next Steps
+
+- Explore the **[Database Schema](/docs/installation#3-database-setup)** to see how users and sessions are stored.
+- Learn more about **[Better Auth Plugins](https://www.better-auth.com/docs/plugins)**.
